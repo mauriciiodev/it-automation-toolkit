@@ -1,0 +1,27 @@
+name: Windows checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Parse and smoke test
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Get-ChildItem -Recurse -Filter *.ps1 | ForEach-Object {
+            $tokens = $null
+            $errors = $null
+            [System.Management.Automation.Language.Parser]::ParseFile($_.FullName,[ref]$tokens,[ref]$errors) | Out-Null
+            if ($errors.Count) { throw "Syntax errors in $($_.Name)" }
+          }
+          foreach ($name in @('System','Disk','Service','Network')) {
+            $result = & "./scripts/Get-${name}Health.ps1"
+            if (-not $result) { throw "No result from $name" }
+          }
+          & ./scripts/Get-SoftwareInventory.ps1 | Out-Null
+          $report = & ./scripts/New-HealthReport.ps1
+          if (-not (Test-Path -LiteralPath $report.FullName)) { throw 'Report missing' }
+          if ((Get-Content -LiteralPath $report.FullName -Raw) -notmatch 'Windows Health Report') { throw 'Invalid report' }
