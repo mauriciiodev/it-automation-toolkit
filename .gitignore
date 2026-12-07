@@ -1,0 +1,6 @@
+*.env
+.env*
+reports/
+output/
+*.log
+*.csv
