@@ -2,23 +2,24 @@
 
 [![Windows checks](https://github.com/mauriciiodev/it-automation-toolkit/actions/workflows/windows-checks.yml/badge.svg)](https://github.com/mauriciiodev/it-automation-toolkit/actions/workflows/windows-checks.yml)
 
-PowerShell utilities for local Windows infrastructure diagnostics.
+Kit de ferramentas PowerShell para diagnóstico e inventário local de estações Windows. Projeto de portfólio voltado a suporte técnico e infraestrutura.
 
-## Scripts
+## Funcionalidades
 
-| Script | Purpose |
+| Script | Finalidade |
 | --- | --- |
-| Get-SystemHealth.ps1 | OS, CPU, memory and uptime |
-| Get-DiskHealth.ps1 | Local disk capacity and free-space warnings |
-| Get-ServiceHealth.ps1 | Selected Windows service status |
+| `Get-SystemHealth.ps1` | Sistema operacional, CPU, memória e tempo de atividade |
+| `Get-DiskHealth.ps1` | Capacidade, espaço livre e alertas informativos |
+| `Get-ServiceHealth.ps1` | Estado dos serviços Windows selecionados |
+| `Get-NetworkHealth.ps1` | IP, gateway e DNS locais |
+| `Get-SoftwareInventory.ps1` | Inventário de software baseado no registro |
+| `New-HealthReport.ps1` | Relatório HTML local de sistema, discos e serviços |
 
-| Get-NetworkHealth.ps1 | Local IP, gateway and DNS configuration |
-| Get-SoftwareInventory.ps1 | Registry-based desktop software inventory |
-| New-HealthReport.ps1 | Local HTML report (system, disks and services) |
+## Como executar
 
-## Usage
+Requisitos: Windows 10/11 e Windows PowerShell 5.1 ou posterior.
 
-Windows 10/11 with Windows PowerShell 5.1 or later. Run from the repository root:
+Na raiz do repositório:
 
 ```powershell
 .\Start-Toolkit.ps1
@@ -27,28 +28,37 @@ Windows 10/11 with Windows PowerShell 5.1 or later. Run from the repository root
 .\scripts\Get-ServiceHealth.ps1 -Name EventLog,Winmgmt
 ```
 
-Diagnostic scripts query local information only and do not change system settings or send data over the network. The report script writes a local HTML file. Network and software inventory can reveal sensitive environment details. Results may contain machine-specific information; review before sharing. Service status is informational, not a determination that a service should be running.
-
-## Status
-
-Version 0.3 preview. Version 0.2 passed hosted Windows syntax and smoke checks. Version 0.3 validation is pending. No production deployment is claimed.
-
-## Português
-
-Kit de diagnóstico local para Windows 10/11. Execute ` .\Start-Toolkit.ps1 ` no PowerShell para abrir o menu. O relatório HTML é salvo em `reports/`. Revise os resultados antes de compartilhar: podem conter informações do ambiente. O inventário consulta o registro e não cobre todos os aplicativos. A validação em Windows 10/11 ainda está pendente.
-
-## Automated checks
-
-[Windows checks](https://github.com/mauriciiodev/it-automation-toolkit/actions) run syntax parsing and basic execution on a hosted Windows runner. They do not replace testing on Windows 10/11 desktops.
-
-## Safe demonstration
+## Demonstração segura
 
 ```powershell
 .\scripts\New-HealthReport.ps1 -Demo
 ```
 
-Demo mode uses synthetic data only, with no hardware or service queries. Open the generated HTML file in a browser. Disk bars show free space. Real reports are local and should not be committed or shared without review.
+Abra o HTML gerado na pasta `reports/`. O modo Demo utiliza apenas dados fictícios, sem consultar hardware ou serviços. A barra de capacidade demonstra a porcentagem de espaço livre.
 
-## Limitations
+Também é possível baixar o artefato **Relatorio-Demo** em uma execução bem-sucedida do [workflow Windows checks](https://github.com/mauriciiodev/it-automation-toolkit/actions/workflows/windows-checks.yml), após a atualização do CI. O artefato contém somente o relatório fictício.
 
-Network diagnostics describe local configuration, not internet reachability. Software inventory is registry-based. No license has been granted for redistribution. Desktop Windows 10/11 validation remains pending.
+## Arquitetura
+
+```mermaid
+flowchart LR
+    A[Menu PowerShell] --> B[Scripts de diagnóstico]
+    B --> C[Sistema e discos]
+    B --> D[Serviços e rede]
+    B --> E[Inventário de software]
+    C --> F[Relatório HTML local]
+    D --> F
+```
+
+O relatório atual agrega sistema, discos e serviços; os diagnósticos de rede e software podem ser executados separadamente.
+
+## Qualidade e limites
+
+- Os scripts de diagnóstico apenas consultam informações locais. O gerador cria um arquivo HTML.
+- O GitHub Actions executa análise sintática, smoke tests e geração de relatório demonstrativo em Windows hospedado.
+- Versão 0.3 preview. Não há alegação de implantação em produção; validação em estações Windows 10/11 continua pendente.
+- Diagnóstico de rede não confirma acesso à internet. O inventário baseado no registro não cobre todos os aplicativos.
+
+## Segurança e direitos
+
+Não envie relatórios reais, credenciais ou informações de infraestrutura ao GitHub. Revise os dados antes de compartilhar. Não há licença de redistribuição concedida neste repositório.
