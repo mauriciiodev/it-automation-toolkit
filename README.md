@@ -1,5 +1,7 @@
 # IT Automation Toolkit
 
+[![Windows checks](https://github.com/mauriciiodev/it-automation-toolkit/actions/workflows/windows-checks.yml/badge.svg)](https://github.com/mauriciiodev/it-automation-toolkit/actions/workflows/windows-checks.yml)
+
 PowerShell utilities for local Windows infrastructure diagnostics.
 
 ## Scripts
@@ -29,7 +31,7 @@ Diagnostic scripts query local information only and do not change system setting
 
 ## Status
 
-Version 0.2 prototype. Automated Windows syntax and smoke checks are configured; results are pending. No production deployment is claimed.
+Version 0.3 preview. Version 0.2 passed hosted Windows syntax and smoke checks. Version 0.3 validation is pending. No production deployment is claimed.
 
 ## Português
 
@@ -38,3 +40,15 @@ Kit de diagnóstico local para Windows 10/11. Execute ` .\Start-Toolkit.ps1 ` no
 ## Automated checks
 
 [Windows checks](https://github.com/mauriciiodev/it-automation-toolkit/actions) run syntax parsing and basic execution on a hosted Windows runner. They do not replace testing on Windows 10/11 desktops.
+
+## Safe demonstration
+
+```powershell
+.\scripts\New-HealthReport.ps1 -Demo
+```
+
+Demo mode uses synthetic data only, with no hardware or service queries. Open the generated HTML file in a browser. Disk bars show free space. Real reports are local and should not be committed or shared without review.
+
+## Limitations
+
+Network diagnostics describe local configuration, not internet reachability. Software inventory is registry-based. No license has been granted for redistribution. Desktop Windows 10/11 validation remains pending.
