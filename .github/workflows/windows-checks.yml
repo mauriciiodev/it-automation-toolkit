@@ -25,3 +25,6 @@ jobs:
           $report = & ./scripts/New-HealthReport.ps1
           if (-not (Test-Path -LiteralPath $report.FullName)) { throw 'Report missing' }
           if ((Get-Content -LiteralPath $report.FullName -Raw) -notmatch 'Windows Health Report') { throw 'Invalid report' }
+          $demo = & ./scripts/New-HealthReport.ps1 -Demo
+          $html = Get-Content -LiteralPath $demo.FullName -Raw
+          if ($html -notmatch 'synthetic data only' -or $html -notmatch 'Sample CPU') { throw 'Invalid demo report' }
